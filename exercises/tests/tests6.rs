@@ -7,7 +7,6 @@
 // Execute `rustlings hint tests6` or use the `hint` watch subcommand for a
 // hint.
 
-// I AM NOT DONE
 
 struct Foo {
     a: u128,
@@ -15,13 +14,16 @@ struct Foo {
 }
 
 /// # Safety
-///
+/// `ptr` 必须由 `Box::into_raw` 从一个 `Box<Foo>` 产生，且必须非空、
+/// 正确对齐、仍然有效并由调用者独占所有权。它不能已被重建为 `Box`、
+/// 释放或以其他方式消耗；该分配必须使用 `Box<Foo>` 预期的分配器和布局。
 /// The `ptr` must contain an owned box of `Foo`.
 unsafe fn raw_pointer_to_box(ptr: *mut Foo) -> Box<Foo> {
     // SAFETY: The `ptr` contains an owned box of `Foo` by contract. We
     // simply reconstruct the box from that pointer.
-    let mut ret: Box<Foo> = unsafe { ??? };
-    todo!("The rest of the code goes here")
+    let mut ret: Box<Foo> = unsafe { Box::from_raw(ptr) };
+    ret.b = Some("hello".to_string());
+    ret
 }
 
 #[cfg(test)]

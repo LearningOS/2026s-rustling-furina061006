@@ -2,7 +2,7 @@
 	single linked list merge
 	This problem requires you to merge two ordered singly linked lists into one ordered singly linked list
 */
-// I AM NOT DONE
+
 
 use std::fmt::{self, Display, Formatter};
 use std::ptr::NonNull;
@@ -69,14 +69,41 @@ impl<T> LinkedList<T> {
             },
         }
     }
-	pub fn merge(list_a:LinkedList<T>,list_b:LinkedList<T>) -> Self
+	pub fn merge(list_a: LinkedList<T>, list_b: LinkedList<T>) -> Self
+    where
+        T: Ord + Copy,
 	{
 		//TODO
-		Self {
-            length: 0,
-            start: None,
-            end: None,
+        let mut ret = LinkedList::<T>::new();
+        let mut a = list_a.start;
+        let mut b = list_b.start;
+        
+        while a.is_some() || b.is_some() {
+            match (a,b) {
+                (Some(pa), Some(pb)) => {
+                    let (na, nb) = unsafe{ (pa.as_ref(), pb.as_ref()) };
+                    if na.val < nb.val {
+                        a = na.next;
+                        ret.add(na.val)
+                    } else {
+                        b = nb.next;
+                        ret.add(nb.val)
+                    }
+                },
+                (Some(pa), None) => {
+                    let na = unsafe{pa.as_ref()};
+                    a = na.next;
+                    ret.add(na.val)
+                },
+                (None, Some(pb)) => {
+                    let nb = unsafe{pb.as_ref()};
+                    b = nb.next;
+                    ret.add(nb.val)
+                },
+                (_,_) => break
+            }
         }
+        ret
 	}
 }
 
@@ -87,7 +114,7 @@ where
     fn fmt(&self, f: &mut Formatter) -> fmt::Result {
         match self.start {
             Some(node) => write!(f, "{}", unsafe { node.as_ref() }),
-            None => Ok(()),
+            None => Ok(())
         }
     }
 }

@@ -31,8 +31,7 @@ impl Default for Person {
 //
 // Steps:
 // 1. If the length of the provided string is 0, then return the default of
-//    Person.
-// 2. Split the given string on the commas present in it.
+//    Person.// 2. Split the given string on the commas present in it.
 // 3. Extract the first element from the split operation and use it as the name.
 // 4. If the name is empty, then return the default of Person.
 // 5. Extract the other element from the split operation and parse it into a
@@ -40,10 +39,30 @@ impl Default for Person {
 // If while parsing the age, something goes wrong, then return the default of
 // Person Otherwise, then return an instantiated Person object with the results
 
-// I AM NOT DONE
 
 impl From<&str> for Person {
     fn from(s: &str) -> Person {
+        if s.len() == 0 {
+            return Person::default();
+        }
+
+        let split_result:Vec<_> = s.split(",").collect();
+        if split_result.len() != 2 {
+            return Person::default();
+        }
+
+        if split_result[0].len() == 0 {
+            return Person::default();
+        }
+
+        let age = split_result[1].parse();
+        match age {
+            Ok(x) => Person{
+                name: split_result[0].to_string(),
+                age: x
+            },
+            Err(_) => Person::default()
+        }              
     }
 }
 

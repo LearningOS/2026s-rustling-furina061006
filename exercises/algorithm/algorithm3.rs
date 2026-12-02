@@ -3,11 +3,32 @@
 	This problem requires you to implement a sorting algorithm
 	you can use bubble sorting, insertion sorting, heap sorting, etc.
 */
-// I AM NOT DONE
 
-fn sort<T>(array: &mut [T]){
+fn sort<T>(array: &mut [T])
+    where
+        T: std::cmp::PartialOrd
+{
 	//TODO
+    if array.len() <= 1 {return;}
+    let mut indexl = 0;
+    let end = array.len()-1;
+    let mut indexr = array.len()-1;
+
+    while indexl < indexr {
+        while array[indexl] <= array[end] && indexl < end {
+            indexl += 1;
+        }
+        while array[indexr] >= array[end] && indexr > 0 {
+            indexr -= 1;
+        }
+        if indexl < indexr { array.swap(indexl, indexr); }
+    }
+    array.swap(array.len()-1, indexl);
+
+    if indexl > 0 {sort(&mut array[0..indexl]);}
+    if indexl < array.len() - 1 {sort(&mut array[indexl+1..end+1]);}    
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
